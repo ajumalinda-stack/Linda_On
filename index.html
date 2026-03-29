@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linda Juma for On</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0c0c0c;
+  --paper:#f6f4ef;
+  --mid:#595959;
+  --muted:#a0a0a0;
+  --rule:#e0dbd0;
+  --dark:#0c0c0c;
+  --lt:#f6f4ef;
+  --ltm:rgba(246,244,239,.5);
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
+#cur{position:fixed;width:7px;height:7px;background:var(--ink);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#cur-r{position:fixed;width:30px;height:30px;border:1px solid var(--ink);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.28}
+
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 2.5rem;z-index:200;pointer-events:none}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.2em;color:var(--ink);pointer-events:all;text-decoration:none}
+.nav-links{display:flex;gap:2.2rem;list-style:none;pointer-events:all}
+.nav-links a{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:55% 45%}
+.hero-l{padding:9rem 3.5rem 5rem 2.5rem;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.hero-l::after{content:'';position:absolute;top:0;right:0;bottom:0;width:1px;background:var(--rule)}
+.hero-tag{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem;opacity:0;animation:up .9s .15s forwards}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(5.5rem,9.5vw,11.5rem);line-height:.86;color:var(--ink);margin-bottom:2.8rem;opacity:0;animation:up .9s .35s forwards}
+.hero-stmt{font-family:'Lora',serif;font-style:italic;font-size:clamp(1rem,1.5vw,1.35rem);line-height:1.65;color:var(--mid);max-width:38ch;opacity:0;animation:up .9s .6s forwards}
+.hero-stmt strong{color:var(--ink);font-style:normal;font-weight:600}
+.hero-r{background:var(--dark);display:flex;flex-direction:column;justify-content:flex-end;padding:9rem 2.5rem 5rem;position:relative;overflow:hidden}
+.hero-r::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-60deg,transparent,transparent 50px,rgba(255,255,255,.012) 50px,rgba(255,255,255,.012) 51px)}
+.hero-stats{position:relative;z-index:1;opacity:0;animation:up .9s .9s forwards}
+.h-stat{margin-bottom:3rem}
+.h-stat:last-child{margin-bottom:0}
+.h-n{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--lt);line-height:1;display:block}
+.h-l{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ltm);margin-top:.35rem;display:block}
+.hero-scroll{position:absolute;bottom:2.5rem;left:2.5rem;font-size:.57rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,244,239,.3);display:flex;align-items:center;gap:1rem;opacity:0;animation:up .9s 1.2s forwards}
+.hero-scroll::before{content:'';width:32px;height:1px;background:rgba(246,244,239,.2)}
+
+/* SECTIONS */
+.s{padding:8rem 2.5rem;max-width:1360px;margin:0 auto}
+.stag{font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:1.4rem;margin-bottom:4.5rem}
+.stag::after{content:'';flex:1;height:1px;background:var(--rule)}
+
+/* SIX PROBLEMS */
+.job-intro{font-family:'Lora',serif;font-size:clamp(1.6rem,2.8vw,2.6rem);line-height:1.25;max-width:22ch;margin-bottom:5rem}
+.job-intro em{font-style:italic;color:var(--mid)}
+.job-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule)}
+.j-card{background:var(--paper);padding:3rem 2.5rem;position:relative;overflow:hidden;transition:background .3s;isolation:isolate}
+.j-card:hover{background:#eee9e0}
+.j-num{font-family:'Bebas Neue',sans-serif;font-size:7rem;color:var(--rule);line-height:1;position:absolute;right:1.8rem;top:1.5rem;transition:color .3s;z-index:-1;user-select:none;pointer-events:none}
+.j-card:hover .j-num{color:#d4cfc5}
+.j-problem{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;position:relative;z-index:1}
+.j-title{font-family:'Lora',serif;font-size:1.2rem;line-height:1.35;color:var(--ink);margin-bottom:1rem;max-width:24ch;position:relative;z-index:1}
+.j-body{font-size:.88rem;line-height:1.75;color:var(--mid);position:relative;z-index:1}
+.j-body strong{color:var(--ink);font-weight:500}
+
+/* DARK SECTIONS */
+.dark-s{background:var(--dark);padding:8rem 0}
+.dark-inner{max-width:1360px;margin:0 auto;padding:0 2.5rem}
+.dark-tag{font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ltm);margin-bottom:3.5rem}
+.dark-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,5.5vw,6rem);line-height:.88;color:var(--lt);max-width:16ch;margin-bottom:4rem}
+.dark-cols{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem}
+.dark-p{font-size:.95rem;line-height:1.82;color:var(--ltm);margin-bottom:1.8rem}
+.dark-p:last-child{margin-bottom:0}
+.dark-p strong{color:var(--lt);font-weight:400}
+.dark-pull{font-family:'Lora',serif;font-style:italic;font-size:1.15rem;line-height:1.65;color:var(--lt);border-left:1px solid rgba(246,244,239,.2);padding-left:1.6rem;margin:2rem 0}
+
+/* STORY */
+.story-layout{display:grid;grid-template-columns:0.85fr 1.15fr;gap:6rem;align-items:start}
+.story-sidebar{position:sticky;top:7rem}
+.story-sidebar-label{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.story-sidebar-h{font-family:'Lora',serif;font-size:1.9rem;line-height:1.25;color:var(--ink);margin-bottom:1.5rem}
+.story-sidebar-body{font-size:.9rem;line-height:1.75;color:var(--mid)}
+.story-sidebar-note{font-size:.78rem;line-height:1.7;color:var(--muted);border-left:2px solid var(--rule);padding-left:1.2rem;margin-top:1.8rem}
+.story-name{font-family:'Bebas Neue',sans-serif;font-size:4.5rem;color:var(--ink);line-height:1;margin-bottom:.3rem}
+.story-sub{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem}
+.story-p{font-size:1rem;line-height:1.85;color:var(--mid);margin-bottom:1.6rem}
+.story-p strong{color:var(--ink);font-weight:500}
+.story-pull{font-family:'Lora',serif;font-style:italic;font-size:1.35rem;line-height:1.5;color:var(--ink);border-left:2px solid var(--ink);padding-left:1.6rem;margin:2.5rem 0}
+.story-coda{background:var(--dark);padding:2.5rem;margin-top:3rem}
+.story-coda-tag{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ltm);margin-bottom:.8rem}
+.story-coda-body{font-size:.9rem;line-height:1.75;color:var(--ltm)}
+.story-coda-body strong{color:var(--lt);font-weight:400}
+
+/* DAILY PRACTICE */
+.practice-intro{font-family:'Lora',serif;font-size:clamp(1.5rem,2.5vw,2.4rem);line-height:1.3;max-width:26ch;margin-bottom:5rem}
+.practice-intro em{font-style:italic;color:var(--mid)}
+.practice-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule)}
+.p-box{background:var(--paper);padding:2.8rem 2.2rem;position:relative;overflow:hidden;transition:background .25s;isolation:isolate}
+.p-box:hover{background:#eee9e0}
+.p-n{font-family:'Bebas Neue',sans-serif;font-size:5.5rem;color:var(--rule);line-height:1;position:absolute;top:1.5rem;right:1.8rem;transition:color .25s;z-index:-1;user-select:none;pointer-events:none}
+.p-box:hover .p-n{color:#d4cfc5}
+.p-t{font-size:.57rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;position:relative;z-index:1}
+.p-h{font-family:'Lora',serif;font-size:1.15rem;line-height:1.3;color:var(--ink);margin-bottom:.9rem;position:relative;z-index:1}
+.p-b{font-size:.87rem;line-height:1.75;color:var(--mid);position:relative;z-index:1}
+.p-b strong{color:var(--ink);font-weight:500}
+
+/* ATHLETE */
+.ath-s{background:var(--dark);padding:8rem 0}
+.ath-inner{max-width:1360px;margin:0 auto;padding:0 2.5rem}
+.ath-tag{font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ltm);margin-bottom:3rem}
+.ath-q{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,7vw,8.5rem);line-height:.87;color:var(--lt);max-width:12ch;margin-bottom:4rem}
+.ath-q span{color:rgba(246,244,239,.15)}
+.ath-cols{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:880px}
+.ath-p{font-size:.97rem;line-height:1.82;color:var(--ltm)}
+.ath-p strong{color:var(--lt);font-weight:400}
+
+/* CLOSING */
+.closing{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7rem 2.5rem;position:relative;overflow:hidden}
+.closing::before{content:'NAIROBI';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:19vw;color:var(--rule);letter-spacing:-.02em;z-index:0;white-space:nowrap;user-select:none}
+.c-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.c-tag{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:2.5rem}
+.c-h{font-family:'Lora',serif;font-size:clamp(2rem,4vw,4rem);line-height:1.15;max-width:18ch;margin:0 auto 2rem;text-align:center}
+.c-sub{font-size:.92rem;line-height:1.85;color:var(--mid);max-width:42ch;margin:0 auto 3.5rem;text-align:center}
+.c-contacts{display:grid;grid-template-columns:repeat(4,auto);gap:0;border:1px solid var(--rule);margin-top:1rem}
+.c-item{padding:1.4rem 2rem;text-align:center;border-right:1px solid var(--rule)}
+.c-item:last-child{border-right:none}
+.c-lbl{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.c-val{font-size:.87rem;color:var(--ink);text-decoration:none;transition:color .2s;display:block}
+.c-val:hover{color:var(--mid)}
+.c-dot{display:none}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}
+.r.on{opacity:1;transform:translateY(0)}
+
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:960px){
+  nav{padding:1.2rem 1.5rem}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-l{padding:7rem 1.5rem 3rem}
+  .hero-l::after{display:none}
+  .hero-r{min-height:50vh;padding:3rem 1.5rem}
+  .s{padding:5rem 1.5rem}
+  .dark-s,.ath-s{padding:5rem 0}
+  .dark-inner,.ath-inner{padding:0 1.5rem}
+  .dark-cols,.ath-cols,.story-layout{grid-template-columns:1fr;gap:3rem}
+  .story-sidebar{position:static}
+  .job-grid,.practice-row{grid-template-columns:1fr}
+  .closing::before{font-size:26vw}
+  .c-contacts{grid-template-columns:repeat(2,1fr)}
+  .c-item:nth-child(2){border-right:none}
+  .c-item{border-bottom:1px solid var(--rule)}
+  .c-item:last-child{border-bottom:none}
+  body{cursor:auto}
+  #cur,#cur-r{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Linda Juma</a>
+  <ul class="nav-links">
+    <li><a href="#job">The Job</a></li>
+    <li><a href="#ecosystem">The Ecosystem</a></li>
+    <li><a href="#story">The Story</a></li>
+    <li><a href="#practice">How I Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-l">
+    <p class="hero-tag">Senior Lead · Africa Athlete Manager · On Running</p>
+    <h1 class="hero-name">LINDA<br>JUMA</h1>
+    <p class="hero-stmt">
+      The job is not just athlete management.
+      <strong>At its core, it is about embedding a brand into a culture
+      that does not automatically trust outsiders.</strong>
+      I have been doing exactly that, in a different arena,
+      for seventeen years.
+    </p>
+  </div>
+  <div class="hero-r">
+    <div class="hero-stats">
+      <div class="h-stat">
+        <span class="h-n">17</span>
+        <span class="h-l">Years earning trust in high-stakes African ecosystems</span>
+      </div>
+      <div class="h-stat">
+        <span class="h-n">7</span>
+        <span class="h-l">East &amp; Central African countries, operational scope</span>
+      </div>
+      <div class="h-stat">
+        <span class="h-n">20+</span>
+        <span class="h-l">Senior institutions aligned without direct authority</span>
+      </div>
+    </div>
+    <p class="hero-scroll">Scroll to read the case</p>
+  </div>
+</div>
+
+<!-- SIX PROBLEMS -->
+<section class="s" id="job">
+  <p class="stag">What the job description doesn't say out loud</p>
+  <p class="job-intro">
+    Six problems sit underneath this role.
+    <em>Here is how I see each one, and why I am the answer to all of them.</em>
+  </p>
+  <div class="job-grid">
+    <div class="j-card r">
+      <span class="j-num">01</span>
+      <p class="j-problem">The legitimacy problem</p>
+      <h3 class="j-title">Earning the right to be in the room</h3>
+      <p class="j-body">
+        East African running culture has a long memory. It knows which brands showed up,
+        which ones exploited, and which ones stayed. On is newer here,
+        and the ecosystem, coaches, agents, training camps, families,
+        does not hand trust to outsiders.
+        <strong>Legitimacy is earned through presence, consistency, and cultural fluency.</strong>
+        I have spent 17 years earning that kind of trust, in a different sector,
+        in this exact culture. I know how it works. I know what it costs.
+        And I know what breaks it.
+      </p>
+    </div>
+    <div class="j-card r">
+      <span class="j-num">02</span>
+      <p class="j-problem">The translation problem</p>
+      <h3 class="j-title">What works in Zurich may not work in Nairobi. Or Addis. Or Kampala.</h3>
+      <p class="j-body">
+        Global brand standards meet local athlete reality. Performance science meets
+        lived training culture. These are in permanent tension across every market On operates in,
+        and the tension is most acute in East Africa where the running culture
+        is older, deeper, and more fiercely protective of itself than anywhere else.
+        Too much structure and you lose the authenticity that makes African running compelling.
+        Too little and you cannot scale.
+        <strong>I have spent my entire career in that friction,
+        translating institutional intent into something that works
+        in a specific cultural context, without destroying what makes it real.</strong>
+      </p>
+    </div>
+    <div class="j-card r">
+      <span class="j-num">03</span>
+      <p class="j-problem">The retention problem</p>
+      <h3 class="j-title">Signing is easy. Keeping is hard.</h3>
+      <p class="j-body">
+        At the top of African distance running, the pool of world-class talent is small
+        and every major brand is competing for it.
+        Signing an athlete is a contract. <strong>Keeping them is a relationship</strong>
+        built through daily presence, through being the person who answers
+        when things go wrong, through understanding what an athlete values
+        beyond the cheque.
+        That is not a skill learned in a workshop.
+        It is a discipline I practise every morning in my current role,
+        with principals whose loyalty is equally hard-won and easily lost.
+      </p>
+    </div>
+    <div class="j-card r">
+      <span class="j-num">04</span>
+      <p class="j-problem">The integrity problem</p>
+      <h3 class="j-title">One bad association costs everything</h3>
+      <p class="j-body">
+        The JD mentions doping, integrity, and reputation. That is not filler.
+        That is fear. One athlete suspension can damage brand credibility globally,
+        undermine the trust On has built with its entire roster,
+        and affect investor perception in ways that take years to repair.
+        <strong>Navigating this requires someone with cultural fluency,
+        who has built genuine trust with an athlete,
+        so that the hard conversation happens early, before it becomes a crisis.</strong>
+        Risk identification before it surfaces is the core of what I do every day.
+      </p>
+    </div>
+    <div class="j-card r">
+      <span class="j-num">05</span>
+      <p class="j-problem">The structure problem</p>
+      <h3 class="j-title">Introducing systems without breaking what works</h3>
+      <p class="j-body">
+        Elite running in Kenya is powerful precisely because it runs on relationships,
+        not corporate processes. Talent identification is informal.
+        Management structures vary. Support systems are inconsistent.
+        <strong>On needs performance tracking, pipelines, and reporting</strong>
+        without imposing a bureaucratic layer that alienates
+        the coaches and agents who control access to the athletes.
+        Building institutional structure inside a relationship-driven ecosystem
+        is exactly the challenge I face in my current role. And it is where I am best.
+      </p>
+    </div>
+    <div class="j-card r">
+      <span class="j-num">06</span>
+      <p class="j-problem">The storytelling problem</p>
+      <h3 class="j-title">Performance alone is not enough</h3>
+      <p class="j-body">
+        On crossed three billion Swiss francs in 2025 because it is a story brand,
+        not just a performance brand. The Africa chapter of that story,
+        the Ngong Hills at dawn, the dirt roads of Iten,
+        the athlete who was told she would never transition to the marathon,
+        <strong>is not yet being told at the level it deserves.</strong>
+        Someone needs to understand the athlete, understand the brand,
+        and bridge both worlds with a narrative that elevates both.
+        That is the part of this role I am most excited about. See below.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<div class="dark-s" id="ecosystem">
+  <div class="dark-inner">
+    <p class="dark-tag">The view from Nairobi. What I see that Zurich cannot.</p>
+    <h2 class="dark-h r">THE PIPELINE IS NOT WHAT IT WAS.</h2>
+    <div class="dark-cols">
+      <div>
+        <p class="dark-p r">
+          <strong>Every morning before sunrise, thousands of athletes are already running
+          the dirt roads of the Rift Valley.</strong>
+          In Iten, perched at 8,000 feet with a population of 42,000,
+          the famous Thursday fartlek draws up to 100 runners, from elite world champions
+          to teenagers who have never owned a proper pair of running shoes.
+          The camp system has created the most extraordinary talent incubator on earth.
+          And it operates almost entirely on relationship and reputation, not contracts and systems.
+        </p>
+        <p class="dark-p r">
+          But the landscape is shifting. <strong>Uganda is rising.</strong>
+          Tanzania surprised the world at the 2025 Seoul Marathon.
+          Ethiopia is rebuilding. The dominance that has defined the sport for six decades
+          is being tested by a new generation from countries that were not part of the story before.
+          <strong>The brand that is present across this wider ecosystem now
+          will have access that cannot be bought later.</strong>
+        </p>
+        <div class="dark-pull r">
+          Finland dominated distance running in the 1930s and 40s the same way Kenya does today.
+          Then it stopped producing champions almost overnight. The population did not change.
+          The biology did not change. What changed was the culture: prosperity, urbanisation,
+          children who no longer ran miles to school. The genes stayed.
+          The conditions that activated them left.
+          Every brand betting on one geography forever should sit with that.
+        </div>
+      </div>
+      <div>
+        <p class="dark-p r">
+          <strong>Signing is easy. Keeping is hard.</strong>
+          The federation that governs team selection has its own interests.
+          Agents operate in a grey zone between athlete welfare and commercial extraction.
+          Coaches hold immense informal power over which brands get access and which do not.
+          This is not a system that responds to corporate outreach.
+          <strong>It responds to trust, built over time, in person, by someone
+          who is already part of the fabric.</strong>
+        </p>
+        <p class="dark-p r">
+          There is also a harder conversation to navigate.
+          Doping pressures in Kenyan athletics are real, complex, and politically charged.
+          Protecting athletes and the brand simultaneously requires cultural fluency,
+          not just a compliance checklist. An athlete who trusts their manager
+          will have that conversation early. One who does not will not.
+        </p>
+        <p class="dark-p r">
+          <strong>I live in Nairobi.</strong> I understand how this ecosystem operates,
+          not from a briefing document, but from 17 years of working inside
+          relationship-driven, high-stakes environments where institutional trust is everything
+          and outsiders are assessed carefully before they are allowed in.
+          On needs someone who is already inside.
+          I am already inside, in a different room but the same building.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY DEMO -->
+<section class="s" id="story">
+  <p class="stag">The storytelling demonstration. Not my CV, my thinking.</p>
+  <div class="story-layout">
+    <div class="story-sidebar r">
+      <p class="story-sidebar-label">Why this section exists</p>
+      <h2 class="story-sidebar-h">On's Africa story is not yet being told at the level it deserves.</h2>
+      <p class="story-sidebar-body">
+        The best way I can show you how I would do this job
+        is to show you how I already think about it.
+        Below is Hellen Obiri's story, told not as a press release,
+        but as the kind of narrative that On could use
+        to build its African chapter into something
+        as compelling as the athlete herself.
+      </p>
+      <p class="story-sidebar-note">
+        This is not a CV entry. This is a demonstration that I can understand an athlete,
+        understand a brand, and bridge the two into a story that elevates both.
+        That is what this role requires.
+        I am ready to do it from day one.
+      </p>
+    </div>
+    <div class="story-main r">
+      <p class="story-name">HELLEN OBIRI</p>
+      <p class="story-sub">Four-time World Champion · Boston &amp; New York Marathon champion · On athlete since 2022</p>
+      <p class="story-p">
+        She started as a sprinter. At fourteen, she was recruited as a 200m and 400m athlete
+        at a secondary school in Nairobi. The same distance I run at the KCB athletics team,
+        and with similar results. She lost interest. She stopped running altogether.
+        She came back, not for love of the sport, but to join the military.
+        <strong>And then something shifted.</strong>
+      </p>
+      <p class="story-p">
+        After Daegu 2011, where she fell in the final and finished tenth, she went back to Kenya
+        and started training seriously. Not because someone believed in her.
+        Because she believed in herself. The following year she won the World Indoor 3000m title.
+        The year after, her first Diamond League race. Then a World Championship bronze.
+        Then gold. Then gold again.
+      </p>
+      <div class="story-pull">
+        "When I moved from the 1500m to the 5000m they said now you have found your event.
+        I told them: not yet."
+      </div>
+      <p class="story-p">
+        When she signed with On in 2022, she left a twelve-year relationship with
+        the dominant brand in global athletics. Not for money, but for a coach.
+        She wanted Dathan Ritzenhein and the On Athletics Club in Boulder.
+        She packed her family, crossed nine thousand miles,
+        and made her marathon debut at 32 with a body built for the track.
+        People said her stride would not translate. They were wrong.
+        <strong>Boston 2023. New York 2023. Boston 2024. New York 2025.</strong>
+      </p>
+      <p class="story-p">
+        But the part of the story On has not fully told yet is this: she comes home.
+        In January 2025, as she prepared for Boston, she returned to the Ngong Hills
+        on the outskirts of Nairobi, at 6,500 feet above sea level,
+        roughly 90 miles south of the equator,
+        to train in the altitude and landscape that shaped her.
+        <strong>She carries both worlds:</strong> the sports science of Boulder,
+        the bone-deep endurance of the Rift Valley.
+        That intersection, African roots, global platform, On on her feet,
+        is one of the great brand stories in distance running.
+        It is barely being told.
+      </p>
+      <div class="story-coda">
+        <p class="story-coda-tag">The opportunity On has right now</p>
+        <p class="story-coda-body">
+          Hellen's primary training base is Boulder, Colorado, with the On Athletics Club.
+          But she comes home. Before Boston 2025 she spent weeks training in the Ngong Hills
+          on the outskirts of Nairobi, at 6,500 feet above sea level,
+          running the dirt roads and altitude that first shaped her.
+          <strong>That is On's Africa story, happening in real time, in this city.</strong>
+          Someone needs to be there when she is, to capture it,
+          to build the relationships around it, to ensure that the next athlete
+          who watches Hellen Obiri win in New York thinks:
+          that is what On does for a runner from here.
+          I am already in that city. I can be in that room.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section class="s" id="practice" style="padding-top:4rem">
+  <p class="stag">How I work. Every day, not just the highlights.</p>
+  <p class="practice-intro">
+    This is not a list of past achievements.
+    <em>This is the discipline I bring to work every morning.</em>
+  </p>
+  <div class="practice-row">
+    <div class="p-box r">
+      <span class="p-n">01</span>
+      <p class="p-t">Daily discipline</p>
+      <h3 class="p-h">Being the person a principal trusts completely</h3>
+      <p class="p-b">
+        Every day I manage a senior executive's world,
+        their decisions, their blind spots, their reputation,
+        with discretion and accuracy as a matter of habit.
+        <strong>Elite athletes need exactly this:</strong>
+        someone who handles the world around them
+        so they can focus entirely on the race.
+        I have been building that muscle for 17 years.
+      </p>
+    </div>
+    <div class="p-box r">
+      <span class="p-n">02</span>
+      <p class="p-t">Daily discipline</p>
+      <h3 class="p-h">Alignment without authority</h3>
+      <p class="p-b">
+        Across seven countries, I coordinate stakeholders
+        with conflicting interests and different institutional cultures,
+        without direct authority over any of them.
+        <strong>Athletes, coaches, agents, and global On teams
+        are the same challenge at a different altitude.</strong>
+        I do not move people by rank. I move them by trust,
+        by clarity, and by being the person who follows through.
+      </p>
+    </div>
+    <div class="p-box r">
+      <span class="p-n">03</span>
+      <p class="p-t">Daily discipline</p>
+      <h3 class="p-h">Reading what is not being said</h3>
+      <p class="p-b">
+        The most valuable thing I do cannot be put in a job description.
+        It is anticipating the issue before it surfaces,
+        the relationship that needs attention before it needs repair,
+        the concern that will become a problem in six weeks if no one acts today.
+        <strong>In athlete management, that means:</strong>
+        I will know before On does when something is going wrong.
+        That is not instinct. It is a practice.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- THE ATHLETE -->
+<div class="ath-s" id="athlete">
+  <div class="ath-inner">
+    <p class="ath-tag">The athlete in the room</p>
+    <h2 class="ath-q r">I TRIED.<br>I <span>FAILED.</span><br>I SHOWED<br>UP ANYWAY.</h2>
+    <div class="ath-cols">
+      <p class="ath-p r">
+        I am a member of the <strong>KCB Interbanks Athletics Team, 400m</strong>.
+        I tried out. I did not distinguish myself.
+        I am still on the team, every session, doing the work.
+        On says its culture is built on the athlete spirit:
+        picking the biggest challenge, celebrating mistakes, being resilient.
+        That is not a value I read about. It is something I practise on the track.
+        Every week.
+      </p>
+      <p class="ath-p r">
+        I will never outrun Hellen Obiri.
+        But I understand what it means to <strong>lace up anyway.</strong>
+        The culture of it, the discipline of it,
+        the identity that elite athletes carry into every room they enter.
+        When I sit across from an athlete and ask how training is going,
+        I am not asking as an outsider.
+        I am asking as a fitness enthusiast who shows up
+        when she has nothing to prove and everything to learn.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing" id="contact">
+  <div class="c-inner">
+    <p class="c-tag">Ready when you are</p>
+    <h2 class="c-h r">The athletes are already here.<br>So am I.</h2>
+    <p class="c-sub r">
+      On hires musicians and Grand Slam winners. The brief has always been:
+      find the person who brings something unexpected to the room.
+      I am not a former elite runner. I am something more useful for this role —
+      someone who has spent 17 years managing high-value talent at the highest stakes,
+      in East Africa, inside the exact culture On is trying to earn.
+      That combination is genuinely rare. Let us talk.
+    </p>
+    <div class="c-contacts r">
+      <div class="c-item">
+        <p class="c-lbl">Email</p>
+        <a href="/cdn-cgi/l/email-protection#4d2c2738202c212423292c0d2a202c2421632e2220" class="c-val"><span class="__cf_email__" data-cfemail="3c5d5649515d505552585d7c5b515d5550125f5351">[email&#160;protected]</span></a>
+      </div>
+      <div class="c-dot"></div>
+      <div class="c-item">
+        <p class="c-lbl">Phone</p>
+        <a href="tel:+254726427977" class="c-val">+254 726 427 977</a>
+      </div>
+      <div class="c-dot"></div>
+      <div class="c-item">
+        <p class="c-lbl">LinkedIn</p>
+        <a href="https://linkedin.com/in/linda-juma-atieno" target="_blank" class="c-val">linda-juma-atieno</a>
+      </div>
+      <div class="c-dot"></div>
+      <div class="c-item">
+        <p class="c-lbl">Location</p>
+        <span class="c-val">Nairobi, Kenya</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+var cur = document.getElementById('cur');
+var ring = document.getElementById('cur-r');
+var mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', function(e) {
+  mx = e.clientX; my = e.clientY;
+  cur.style.left = mx + 'px';
+  cur.style.top = my + 'px';
+});
+function loop() {
+  rx += (mx - rx) * 0.1;
+  ry += (my - ry) * 0.1;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(loop);
+}
+loop();
+var obs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) { e.target.classList.add('on'); }
+  });
+}, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.r').forEach(function(el) { obs.observe(el); });
+</script>
+</body>
+                               </html>
